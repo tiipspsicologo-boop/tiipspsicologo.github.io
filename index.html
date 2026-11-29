@@ -1,1 +1,1452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Ti!ps | Terapia Integral Infantil, Psicología y Educación Sexual</title>
+
+    <!-- FUENTES -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- ESTILOS -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/nav_bar.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/services.css">
+    <link rel="stylesheet" href="css/patients.css">
+    <link rel="stylesheet" href="css/groups.css">
+    <link rel="stylesheet" href="css/team.css">
+    <link rel="stylesheet" href="css/book.css">
+    <link rel="stylesheet" href="css/faq.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/whats.css">
+    <link rel="stylesheet" href="css/updates.css">
+</head>
+
+<body>
+
+<!-- BOTÓN FLOAT -->
+<a href="#" class="btn-float">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- =========================
+     NAVBAR DESKTOP
+========================= -->
+<nav class="navbar-desktop">
+
+    <div class="container nav-container">
+
+        <div class="logo"></div>
+
+        <div class="menu">
+            <a href="#home">Inicio</a>
+            <a href="#book">Libros · FIL</a>
+            <a href="#profiles">Pacientes</a>
+            <a href="#services">Servicios</a>
+            <a href="#groups">Grupos</a>
+            <a href="#team">Equipo</a>
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- =========================
+     NAVBAR MOBILE
+========================= -->
+<nav class="navbar-mobile">
+
+    <a href="#home" class="nav-item active" onclick="selectTab(this)">
+        <i class="fas fa-home"></i>
+        <span>Inicio</span>
+    </a>
+
+    <a href="#book" class="nav-item" onclick="selectTab(this)">
+        <i class="fas fa-book-open"></i>
+        <span>Libros FIL</span>
+    </a>
+
+    <a href="#profiles" class="nav-item" onclick="selectTab(this)">
+        <i class="fas fa-user-friends"></i>
+        <span>Pacientes</span>
+    </a>
+
+    <a href="#services" class="nav-item" onclick="selectTab(this)">
+        <i class="fas fa-brain"></i>
+        <span>Servicios</span>
+    </a>
+
+    <a href="#team" class="nav-item" onclick="selectTab(this)">
+        <i class="fas fa-user-md"></i>
+        <span>Equipo</span>
+    </a>
+
+</nav>
+
+<!-- =========================
+     HERO
+========================= -->
+<header id="home" class="hero">
+
+    <div class="container hero-content">
+
+        <span class="section-subtitle">
+           ¿Quiénes somos?
+        </span>
+
+        <h1>
+            Ti!ps es mas que un consultorio en psicología.
+        </h1>
+
+        <p>
+           Es un espacio donde se resuelven esas situaciones dificiles que se nos presentan en la vida diaria.
+            Simplemente es...
+        </p>
+
+        <h2>
+            "Donde la Psicoterapia es una experiencia de vida"
+        </h2>
+
+        <button class="btn btn-primary" onclick="abrir()">
+            Agenda tu cita
+        </button>
+
+    </div>
+
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay" onclick="cerrar()"></div>
+
+    <!-- MODAL -->
+    <div class="modal" id="modal">
+
+        <div class="modal-header">
+            <div class="user-avatar"></div>
+        </div>
+
+        <div class="modal-content">
+
+            <h2 style="text-align:center;">
+                Consulta Psicológica
+            </h2>
+
+            <div class="grid-inputs">
+
+                <input id="nombre" placeholder="Nombre completo">
+
+                <input id="edad" placeholder="Edad">
+
+                <input id="telefono"
+                       placeholder="Teléfono"
+                       class="full-width">
+
+                <select id="genero">
+                    <option value="">Género</option>
+                    <option>Masculino</option>
+                    <option>Femenino</option>
+                    <option>Prefiero no decirlo</option>
+                </select>
+
+                <select id="tipo">
+                    <option value="">Tipo de consulta</option>
+                    <option>Primera vez</option>
+                    <option>Seguimiento</option>
+                </select>
+
+                <textarea id="motivo"
+                          placeholder="¿Qué te gustaría tratar?"
+                          class="full-width"></textarea>
+
+                <select id="estado">
+                    <option value="">¿Cómo te has sentido últimamente?</option>
+                    <option>Ansiedad</option>
+                    <option>Estrés</option>
+                    <option>Tristeza</option>
+                    <option>Problemas de pareja</option>
+                    <option>Otro</option>
+                </select>
+
+                <select id="frecuencia">
+                    <option value="">¿Desde cuándo te sientes así?</option>
+                    <option>Hace días</option>
+                    <option>Hace semanas</option>
+                    <option>Hace meses</option>
+                    <option>Hace años</option>
+                </select>
+
+                <!-- DÍAS -->
+                <div class="full-width">
+
+                    <p style="margin:0 0 5px; font-size:13px;">
+                        Día disponible
+                    </p>
+
+                    <div class="dias-container" id="dias"></div>
+
+                </div>
+
+                <select id="horario">
+                    <option value="">Horario</option>
+                    <option>Mañana</option>
+                    <option>Tarde</option>
+                    <option>Noche</option>
+                </select>
+
+                <select id="modalidad" class="full-width">
+                    <option value="">Modalidad</option>
+                    <option>Presencial</option>
+                    <option>En línea</option>
+                </select>
+
+            </div>
+
+            <button class="btn-enviar" onclick="enviar()">
+                Agendar por WhatsApp
+            </button>
+
+            <button class="btn-cerrar" onclick="cerrar()">
+                Cancelar
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- =========================
+     SECCIÓN: LIBROS 3D + FIL GUADALAJARA (AL INICIO)
+========================= -->
+<section id="book" class="section section-separated">
+
+    <div class="container">
+
+        <!-- BANNER FIL -->
+        <div class="fil-banner">
+            <span class="fil-badge">
+                <i class="fas fa-bookmark"></i> Presente en la FIL · Feria Internacional del Libro
+            </span>
+            <p>
+                Conoce las obras del psicoterapeuta <strong>Alejandro González Jasso</strong> y su nuevo lanzamiento durante la Feria Internacional del Libro.
+            </p>
+        </div>
+
+        <!-- LIBRO 1 -->
+        <div class="book-showcase">
+
+            <div class="book-scene">
+
+                <div class="book-wrapper" id="book3d-1">
+
+                    <!-- PORTADA LIBRO 1 -->
+                    <div class="book-face book-front">
+                        <img 
+                            src="Imagenes/catatula_libro1_delantera.jpeg" 
+                            alt="Portada libro"
+                        >
+                    </div>
+
+                    <!-- LOMO -->
+                    <div class="book-spine"></div>
+
+                    <!-- CONTRAPORTADA LIBRO 1 -->
+                    <div class="book-face book-back">
+                        <img 
+                            src="Imagenes/catatula_libro1_trasera.jpeg" 
+                            alt="Contraportada"
+                        >
+                    </div>
+
+                    <!-- PÁGINAS -->
+                    <div class="book-pages"></div>
+
+                </div>
+
+                <button type="button" class="flip-btn" onclick="toggleBook('book3d-1', this)">
+                    Ver detrás
+                </button>
+
+            </div>
+
+            <div class="book-text">
+
+                <span class="section-subtitle">
+                    Recomendado
+                </span>
+
+                <h2>
+                    Un libro diseñado para sanar emocionalmente
+                </h2>
+
+                <p>
+                    Descubre una obra enfocada en el crecimiento personal,
+                    la reflexión emocional y el bienestar psicológico.
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr class="book-divider">
+
+        <!-- LIBRO 2 (NUEVO LIBRO) -->
+        <div class="book-showcase book-showcase-new">
+
+            <div class="book-scene">
+
+                <div class="book-wrapper" id="book3d-2">
+
+                    <!-- PORTADA LIBRO 2 (Cambia la ruta por tu imagen real) -->
+                    <div class="book-face book-front">
+                        <img 
+                            src="Imagenes/catatula_libro2_delantera.jpeg" 
+                            alt="Portada nuevo libro"
+                        >
+                    </div>
+
+                    <!-- LOMO -->
+                    <div class="book-spine"></div>
+
+                    <!-- CONTRAPORTADA LIBRO 2 (Cambia la ruta por tu imagen real) -->
+                    <div class="book-face book-back">
+                        <img 
+                            src="Imagenes/catatula_libro2_trasera.jpeg" 
+                            alt="Contraportada nuevo libro"
+                        >
+                    </div>
+
+                    <!-- PÁGINAS -->
+                    <div class="book-pages"></div>
+
+                </div>
+
+                <button type="button" class="flip-btn" onclick="toggleBook('book3d-2', this)">
+                    Ver detrás
+                </button>
+
+            </div>
+
+            <div class="book-text">
+
+                <span class="new-book-pill">
+                    <i class="fas fa-sparkles"></i> Nuevo Libro · FIL
+                </span>
+
+                <h2>
+                    Nueva obra del Dr. Alejandro González Jasso
+                </h2>
+
+                <p>
+                    Un nuevo título enfocado en el autoconocimiento, la transformación emocional y herramientas prácticas para el bienestar cotidiano.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     ATENCIÓN INTEGRAL (5 ETAPAS)
+========================= -->
+<section id="profiles" class="section">
+
+    <div class="container">
+
+        <span class="section-subtitle">
+            Atención Integral
+        </span>
+
+        <h2 class="section-title">
+            Especialistas en cada etapa
+        </h2>
+
+        <div class="stages-board">
+
+            <!-- 1. NIÑOS -->
+            <div class="stage-panel" id="panel-ninos">
+
+                <div class="stage-header">
+                    <div class="stage-title-wrap">
+                        <span class="stage-icon"><i class="fas fa-baby"></i></span>
+                        <div>
+                            <h3>Niños</h3>
+                            <span class="stage-subtitle">Todos los temas</span>
+                        </div>
+                    </div>
+                    <button type="button" class="stage-close-btn" onclick="toggleStagePanel('panel-ninos')" aria-label="Cerrar panel de Niños">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="stage-topics">
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="fas fa-child"></i></span>
+                            <div class="topic-text">
+                                <h4>Ansiedad y trastornos de ansiedad</h4>
+                                <p>Fobias específicas, ansiedad por separación, ansiedad generalizada.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Acompañamiento lúdico y emocional para reconocer miedos y fortalecer la seguridad infantil.</p>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="far fa-angry"></i></span>
+                            <div class="topic-text">
+                                <h4>Trastornos de conducta</h4>
+                                <p>Negatividad desafiante, manejo de la ira, obediencia y límites.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Estrategias prácticas para la regulación emocional y acuerdos saludables en casa y escuela.</p>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="far fa-frown"></i></span>
+                            <div class="topic-text">
+                                <h4>Depresión infantil y trastornos del estado de ánimo</h4>
+                                <p>Tristeza persistente, pérdida de interés, pensamientos negativos.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Espacio cercano para expresar malestares y recuperar el bienestar con apoyo familiar.</p>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="fas fa-bolt"></i></span>
+                            <div class="topic-text">
+                                <h4>Déficit de atención e hiperactividad (TDAH)</h4>
+                                <p>Impulsividad, dificultad para concentrarse, hiperactividad.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Herramientas de organización, atención y autocontrol adaptadas al ritmo de cada niño.</p>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="fas fa-puzzle-piece"></i></span>
+                            <div class="topic-text">
+                                <h4>Trastorno del espectro autista (TEA)</h4>
+                                <p>Apoyo en comunicación, interacción social y comportamientos repetitivos.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Intervención respetuosa enfocada en comunicación, vínculo social y autonomía.</p>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="fas fa-book-open"></i></span>
+                            <div class="topic-text">
+                                <h4>ABCDiario Emocional</h4>
+                                <p>Herramienta diseñada para ayudar a los niños a reconocer y expresar sus emociones.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Acompañamiento Educativo Integral (A-E-I) y Taller Contra el Acoso Escolar enfocado en la prevención del bullying y el fortalecimiento de la autoestima.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="stage-footer">
+                    <button type="button" class="stage-close-pill" onclick="toggleStagePanel('panel-ninos')">Cerrar</button>
+                </div>
+
+            </div>
+
+            <!-- 2. ADOLESCENTES -->
+            <div class="stage-panel" id="panel-adolescentes">
+
+                <div class="stage-header">
+                    <div class="stage-title-wrap">
+                        <span class="stage-icon"><i class="fas fa-graduation-cap"></i></span>
+                        <div>
+                            <h3>Adolescentes</h3>
+                            <span class="stage-subtitle">Todos los temas</span>
+                        </div>
+                    </div>
+                    <button type="button" class="stage-close-btn" onclick="toggleStagePanel('panel-adolescentes')" aria-label="Cerrar panel de Adolescentes">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="stage-topics">
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="fas fa-child"></i></span>
+                            <div class="topic-text">
+                                <h4>Ansiedad</h4>
+                                <p>Inseguridad, perfeccionismo, búsqueda constante de aprobación.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Apoyo para manejar la presión académica, social y emocional durante esta etapa.</p>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="far fa-frown"></i></span>
+                            <div class="topic-text">
+                                <h4>Depresión</h4>
+                                <p>Estado de ánimo bajo, apatía, pérdida de interés.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Acompañamiento cercano para reconectar con sus metas, vínculos y motivación.</p>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="fas fa-user-slash"></i></span>
+                            <div class="topic-text">
+                                <h4>Trastornos de conducta</h4>
+                                <p>Comportamientos agresivos, rebeldía, violación de normas.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Trabajo en resolución de conflictos, toma de decisiones y comunicación asertiva.</p>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="fas fa-bolt"></i></span>
+                            <div class="topic-text">
+                                <h4>TDAH</h4>
+                                <p>Dificultad para concentrarse, impulsividad, hiperactividad.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Estrategias de enfoque, manejo del tiempo y regulación emocional en su vida diaria.</p>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="fas fa-user-check"></i></span>
+                            <div class="topic-text">
+                                <h4>Autoestima y Proyecto de Vida</h4>
+                                <p>Autovaloración, imagen personal, confianza, metas personales y motivación.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Sesiones enfocadas en metas personales, motivación y desarrollo integral.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="stage-footer">
+                    <button type="button" class="stage-close-pill" onclick="toggleStagePanel('panel-adolescentes')">Cerrar</button>
+                </div>
+
+            </div>
+
+            <!-- 3. ADULTOS -->
+            <div class="stage-panel" id="panel-adultos">
+
+                <div class="stage-header">
+                    <div class="stage-title-wrap">
+                        <span class="stage-icon"><i class="fas fa-user"></i></span>
+                        <div>
+                            <h3>Adultos</h3>
+                            <span class="stage-subtitle">Todos los temas</span>
+                        </div>
+                    </div>
+                    <button type="button" class="stage-close-btn" onclick="toggleStagePanel('panel-adultos')" aria-label="Cerrar panel de Adultos">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="stage-topics">
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="fas fa-heart-pulse"></i></span>
+                            <div class="topic-text">
+                                <h4>Psicoterapia para Adultos</h4>
+                                <p>Bienestar emocional, crecimiento personal y manejo de situaciones cotidianas.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Espacio terapéutico enfocado en el bienestar emocional, crecimiento personal y manejo de situaciones que afectan la vida diaria.</p>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="fas fa-wind"></i></span>
+                            <div class="topic-text">
+                                <h4>Procesos de cambio y regulación emocional</h4>
+                                <p>Estrés, ansiedad, toma de decisiones y herramientas prácticas.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Acompañamiento humano y práctico para atravesar transiciones y fortalecer el bienestar.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="stage-footer">
+                    <button type="button" class="stage-close-pill" onclick="toggleStagePanel('panel-adultos')">Cerrar</button>
+                </div>
+
+            </div>
+
+            <!-- 4. PAREJAS -->
+            <div class="stage-panel" id="panel-parejas">
+
+                <div class="stage-header">
+                    <div class="stage-title-wrap">
+                        <span class="stage-icon"><i class="fas fa-user-friends"></i></span>
+                        <div>
+                            <h3>Parejas</h3>
+                            <span class="stage-subtitle">Todos los temas</span>
+                        </div>
+                    </div>
+                    <button type="button" class="stage-close-btn" onclick="toggleStagePanel('panel-parejas')" aria-label="Cerrar panel de Parejas">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="stage-topics">
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="fas fa-ring"></i></span>
+                            <div class="topic-text">
+                                <h4>Psicoterapia de Pareja</h4>
+                                <p>Análisis de etapas de la relación, actitudes, habilidades y hábitos.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Proceso psicoterapéutico donde se analizan a fondo las etapas de la pareja con el fin de que ambos reconozcan sus actitudes, habilidades y hábitos que no les han permitido construir una relación armónica y plena.</p>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="fas fa-comments"></i></span>
+                            <div class="topic-text">
+                                <h4>Reestructuración emocional</h4>
+                                <p>Nuevas dinámicas de convivencia, comunicación y acuerdos.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>A través de las sesiones, la pareja trabaja en la reestructuración emocional y en la construcción de nuevas dinámicas de convivencia.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="stage-footer">
+                    <button type="button" class="stage-close-pill" onclick="toggleStagePanel('panel-parejas')">Cerrar</button>
+                </div>
+
+            </div>
+
+            <!-- 5. MUJERES -->
+            <div class="stage-panel stage-panel-wide" id="panel-mujeres">
+
+                <div class="stage-header">
+                    <div class="stage-title-wrap">
+                        <span class="stage-icon"><i class="fas fa-venus"></i></span>
+                        <div>
+                            <h3>Mujeres</h3>
+                            <span class="stage-subtitle">Todos los temas</span>
+                        </div>
+                    </div>
+                    <button type="button" class="stage-close-btn" onclick="toggleStagePanel('panel-mujeres')" aria-label="Cerrar panel de Mujeres">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="stage-topics">
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="fas fa-clock"></i></span>
+                            <div class="topic-text">
+                                <h4>Psicoterapia para Mujeres</h4>
+                                <p>Sesiones semanales de 90 minutos enfocadas en desarrollo personal, emocional y social.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Proceso terapéutico exclusivo para mujeres, conformado por sesiones semanales de 90 minutos enfocadas en temas relacionados con el desarrollo personal, emocional y social.</p>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <button type="button" class="topic-trigger" onclick="toggleTopic(this)">
+                            <span class="topic-left-icon"><i class="fas fa-hands-helping"></i></span>
+                            <div class="topic-text">
+                                <h4>Acompañamiento en situaciones críticas</h4>
+                                <p>Programa adoptado por diversas instituciones para apoyo emocional.</p>
+                            </div>
+                            <i class="fas fa-chevron-down topic-arrow"></i>
+                        </button>
+                        <div class="topic-extra">
+                            <p>Diversas instituciones han adoptado este programa para brindar apoyo emocional a mujeres vulnerables que atraviesan situaciones críticas.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="stage-footer">
+                    <button type="button" class="stage-close-pill" onclick="toggleStagePanel('panel-mujeres')">Cerrar</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     SERVICIOS
+========================= -->
+<section id="services" class="section section-alt">
+
+    <div class="container">
+
+        <span class="section-subtitle">
+            Nuestro Enfoque
+        </span>
+
+        <h2 class="section-title">
+            ¿En qué podemos apoyarte?
+        </h2>
+
+        <div class="services-grid">
+
+            <!-- CARD -->
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fas fa-cloud-sun"></i>
+                </div>
+
+                <h3>Ansiedad y Estrés</h3>
+
+                <p>
+                    Aprende a manejar pensamientos,
+                    emociones y recuperar la calma.
+                </p>
+
+                <ul>
+                    <li>Ataques de pánico</li>
+                    <li>Ansiedad generalizada</li>
+                    <li>Estrés laboral o escolar</li>
+                </ul>
+
+                <button class="btn-mini">
+                    Más información
+                </button>
+
+                <!-- INFO EXTRA -->
+                <div class="service-extra">
+
+                    <p>
+                        La ansiedad puede afectar distintas áreas de la vida,
+                        desde el descanso hasta las relaciones personales.
+                        A través del acompañamiento terapéutico se trabajan
+                        herramientas para recuperar estabilidad emocional,
+                        controlar pensamientos intrusivos y mejorar la calidad
+                        de vida.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- CARD -->
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+
+                <h3>Depresión y Duelo</h3>
+
+                <p>
+                    Acompañamiento emocional
+                    en momentos difíciles.
+                </p>
+
+                <ul>
+                    <li>Pérdidas importantes</li>
+                    <li>Tristeza profunda</li>
+                    <li>Falta de motivación</li>
+                </ul>
+
+                <button class="btn-mini">
+                    Más información
+                </button>
+
+                <!-- INFO EXTRA -->
+                <div class="service-extra">
+
+                    <p>
+                        El proceso terapéutico brinda un espacio seguro para
+                        expresar emociones, afrontar pérdidas y reconstruir
+                        el bienestar emocional de manera gradual y saludable.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- CARD -->
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+
+                <h3>Relaciones</h3>
+
+                <p>
+                    Mejora la comunicación
+                    y fortalece tus vínculos.
+                </p>
+
+                <ul>
+                    <li>Terapia de pareja</li>
+                    <li>Conflictos familiares</li>
+                    <li>Habilidades sociales</li>
+                </ul>
+
+                <button class="btn-mini">
+                    Más información
+                </button>
+
+                <!-- INFO EXTRA -->
+                <div class="service-extra">
+
+                    <p>
+                        Se trabaja en la resolución de conflictos,
+                        comunicación asertiva y fortalecimiento de vínculos
+                        para construir relaciones más sanas y equilibradas.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     GRUPOS
+========================= -->
+<section id="groups" class="section">
+
+    <div class="container">
+
+        <span class="section-subtitle">
+            Comunidad
+        </span>
+
+        <h2 class="section-title">
+            Grupos Terapéuticos
+        </h2>
+
+        <div class="groups-grid">
+
+            <!-- CARD -->
+            <div class="group-card">
+
+                <div class="group-img"
+                    style="background-image: url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600');">
+
+                    <span class="group-tag">
+                        Mujeres
+                    </span>
+
+                </div>
+
+                <div class="group-info">
+
+                    <h3>Círculo de Mujeres</h3>
+
+                    <p>
+                        Espacio seguro para autoestima
+                        y crecimiento personal.
+                    </p>
+
+                    <button class="group-btn" onclick="toggleGroup(this)">
+                        Saber más
+                    </button>
+
+                </div>
+
+                <div class="group-extra">
+
+                    <p>
+                        Trabajamos autoestima, relaciones,
+                        límites emocionales y empoderamiento.
+                        Sesiones semanales con dinámicas guiadas.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- CARD -->
+            <div class="group-card">
+
+                <div class="group-img"
+                    style="background-image: url('https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=600');">
+
+                    <span class="group-tag">
+                        Niños
+                    </span>
+
+                </div>
+
+                <div class="group-info">
+
+                    <h3>Taller Infantil</h3>
+
+                    <p>
+                        Aprenden a expresar emociones jugando.
+                    </p>
+
+                    <button class="group-btn" onclick="toggleGroup(this)">
+                        Saber más
+                    </button>
+
+                </div>
+
+                <div class="group-extra">
+
+                    <p>
+                        Actividades enfocadas en inteligencia emocional,
+                        control de impulsos y habilidades sociales.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     EQUIPO
+========================= -->
+<section id="team" class="section section-alt">
+
+    <div class="container">
+
+        <span class="section-subtitle">
+            Profesionales
+        </span>
+
+        <h2 class="section-title">
+            Nuestro Equipo
+        </h2>
+
+        <div class="psychologists-grid single-member">
+
+            <div class="psych-card featured-therapist therapist-with-photo">
+
+                <!-- ESPACIO PARA FOTOGRAFÍA DE ALEJANDRO -->
+                <div class="therapist-photo-box">
+                    <img 
+                        src="Imagenes/Psicologo foto.jpeg" 
+                        alt="Alejandro González Jasso"
+                    >
+                </div>
+
+                <!-- INFORMACIÓN -->
+                <div class="therapist-content-box">
+
+                    <span class="specialty-label">
+                        Psicoterapeuta con 30 años de experiencia
+                    </span>
+
+                    <h3>Alejandro González Jasso</h3>
+
+                    <p class="therapist-lead">
+                        Acompaño procesos de cambio individual, de pareja, infantil y grupal desde un enfoque humano y práctico.
+                    </p>
+
+                    <div class="therapist-details">
+                        <p><strong>Formación:</strong> Terapia Gestalt | Máster en Programación Neurolingüística e Inteligencia Emocional.</p>
+                        <p><strong>Modalidad:</strong> Presencial en Guadalajara, Jalisco y terapia en línea.</p>
+                        <p><strong>Mi objetivo:</strong> que salgas de cada sesión con herramientas claras para tu bienestar.</p>
+                    </div>
+
+                    <div class="therapist-actions">
+                        <button type="button" class="btn-agendar" onclick="abrir()">
+                            Agendar cita
+                        </button>
+
+                        <a href="https://www.facebook.com/share/19tqJQdmhh/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-facebook">
+                            <i class="fab fa-facebook-f"></i> Facebook
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     CARRUSEL DEL CONSULTORIO
+========================= -->
+<section id="consultorio" class="section">
+
+    <div class="container">
+
+        <span class="section-subtitle">
+            Espacios
+        </span>
+
+        <h2 class="section-title">
+            Conoce el Consultorio
+        </h2>
+
+        <div class="carousel" id="officeCarousel">
+
+            <div class="carousel-track">
+
+                <!-- Cambia estas rutas por las fotos reales del consultorio -->
+                <div class="carousel-slide">
+                    <img src="Imagenes/Carrusel-1.jpeg" alt="Consultorio de psicología 1">
+                    <div class="carousel-caption">Espacio cómodo y confidencial para tu sesión</div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="Imagenes/Carrusel-2.jpeg" alt="Consultorio de psicología 2">
+                    <div class="carousel-caption">Ambiente tranquilo para procesos individuales y de pareja</div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="Imagenes/Carrusel-3.jpeg" alt="Consultorio de psicología 3">
+                    <div class="carousel-caption">Área adaptada para atención infantil y grupal</div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="Imagenes/Carrusel-4.jpeg" alt="Consultorio de psicología 3">
+                    <div class="carousel-caption">Área adaptada para atención infantil y grupal</div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="Imagenes/Carrusel-5.jpeg" alt="Consultorio de psicología 3">
+                    <div class="carousel-caption">Área adaptada para atención infantil y grupal</div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="Imagenes/Carrusel-6.jpeg" alt="Consultorio de psicología 3">
+                    <div class="carousel-caption">Área adaptada para atención infantil y grupal</div>
+                </div>
+
+            </div>
+
+            <button type="button" class="carousel-btn prev" id="prevSlide" aria-label="Foto anterior">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <button type="button" class="carousel-btn next" id="nextSlide" aria-label="Siguiente foto">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <div class="carousel-dots" id="carouselDots"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     FAQ
+========================= -->
+<section id="faq" class="section">
+
+    <div class="container">
+
+        <span class="section-subtitle">
+            Dudas
+        </span>
+
+        <h2 class="section-title">
+            Preguntas Frecuentes
+        </h2>
+
+        <div class="faq-container">
+
+            <!-- ITEM -->
+            <div class="faq-item" onclick="toggleFaq(this)">
+
+                <div class="faq-question">
+                    ¿Cómo es la primera sesión?
+                    <i class="fas fa-plus"></i>
+                </div>
+
+                <div class="faq-answer">
+                    <p>
+                        Es una entrevista inicial donde conocemos tu situación,
+                        definimos objetivos y resolvemos tus dudas.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- ITEM -->
+            <div class="faq-item" onclick="toggleFaq(this)">
+
+                <div class="faq-question">
+                    ¿Atienden en línea?
+                    <i class="fas fa-plus"></i>
+                </div>
+
+                <div class="faq-answer">
+                    <p>
+                        Sí, ofrecemos terapia online con la misma calidad
+                        que la presencial mediante plataformas seguras.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- ITEM -->
+            <div class="faq-item" onclick="toggleFaq(this)">
+
+                <div class="faq-question">
+                    ¿Cuánto dura el tratamiento?
+                    <i class="fas fa-plus"></i>
+                </div>
+
+                <div class="faq-answer">
+                    <p>
+                        Depende de cada caso.
+                        Algunos procesos son breves,
+                        otros requieren mayor profundidad.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     UBICACIÓN / MAPA AL FINALIZAR
+========================= -->
+<section id="ubicacion" class="section section-alt">
+
+    <div class="container">
+
+        <span class="section-subtitle">
+            Ubicación
+        </span>
+
+        <h2 class="section-title">
+            Guadalajara, Jalisco
+        </h2>
+
+        <div class="map-frame-wrapper">
+            <iframe src="https://www.google.com/maps/embed?pb=!4v1795916750768!6m8!1m7!1snenf13N9xDM56936js2feQ!2m2!1d20.67280095242689!2d-103.3510023171716!3f199.81782071804665!4f35.67852879872247!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     FOOTER
+========================= -->
+<footer>
+
+    <div class="container">
+
+        <h2>Ti!ps</h2>
+        <p>Centro de Bienestar © 2026</p>
+
+    </div>
+
+</footer>
+
+<!-- =========================
+     SCRIPTS
+========================= -->
+
+<script>
+function selectTab(el){
+    document.querySelectorAll('.nav-item')
+    .forEach(i => i.classList.remove('active'));
+
+    el.classList.add('active');
+}
+</script>
+
+<script>
+function toggleFaq(el){
+    el.classList.toggle("active");
+}
+</script>
+
+<script>
+function toggleGroup(button){
+
+    const card = button.closest(".group-card");
+
+    card.classList.toggle("active");
+
+}
+</script>
+
+<script>
+function toggleBook(bookId, button){
+    const libro = document.getElementById(bookId);
+    if (!libro) return;
+
+    libro.classList.toggle("active");
+
+    if (button) {
+        button.textContent = libro.classList.contains("active") ? "Volver" : "Ver detrás";
+    }
+}
+</script>
+
+<script>
+let diaSeleccionado = "";
+
+/* ABRIR */
+function abrir() {
+
+    modal.style.display = "block";
+
+    overlay.style.display = "block";
+}
+
+/* CERRAR */
+function cerrar() {
+
+    modal.style.display = "none";
+
+    overlay.style.display = "none";
+}
+
+/* GENERAR DÍAS */
+const contenedorDias = document.getElementById("dias");
+
+const hoy = new Date();
+
+let diasAgregados = 0;
+
+let i = 0;
+
+while (diasAgregados < 5) {
+
+    let fecha = new Date();
+
+    fecha.setDate(hoy.getDate() + i);
+
+    let diaSemana = fecha.getDay();
+
+    if (diaSemana !== 0 && diaSemana !== 6) {
+
+        let nombreDia = fecha.toLocaleDateString(
+            'es-MX',
+            { weekday: 'short' }
+        );
+
+        let numero = fecha.getDate();
+
+        let div = document.createElement("div");
+
+        div.className = "dia-btn";
+
+        div.innerHTML = `${nombreDia}<br><small>${numero}</small>`;
+
+        div.onclick = () => {
+
+            document.querySelectorAll(".dia-btn")
+            .forEach(d => d.classList.remove("activo"));
+
+            div.classList.add("activo");
+
+            diaSeleccionado = fecha.toLocaleDateString(
+                'es-MX',
+                {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                }
+            );
+        };
+
+        contenedorDias.appendChild(div);
+
+        diasAgregados++;
+    }
+
+    i++;
+}
+
+/* ENVIAR */
+function enviar() {
+
+    let m = `Hola, quiero agendar una cita psicológica:%0A
+Nombre: ${nombre.value}%0A
+Edad: ${edad.value}%0A
+Teléfono: ${telefono.value}%0A
+Motivo: ${motivo.value}%0A
+Estado: ${estado.value}%0A
+Desde cuándo: ${frecuencia.value}%0A
+Día: ${diaSeleccionado}%0A
+Horario: ${horario.value}%0A
+Modalidad: ${modalidad.value}`;
+
+    window.open(
+        `https://wa.me/3325004258?text=${m}`
+    );
+}
+</script>
+
+<script>
+/* Solo botones .btn-mini dentro de .service-card */
+const serviceButtons = document.querySelectorAll(".service-card .btn-mini");
+
+serviceButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const card = button.closest(".service-card");
+
+        card.classList.toggle("active");
+
+        if(card.classList.contains("active")){
+            button.textContent = "Cerrar información";
+        } else {
+            button.textContent = "Más información";
+        }
+
+    });
+
+});
+</script>
+
+<script>
+/* Carrusel del consultorio */
+(function initOfficeCarousel() {
+    const track = document.querySelector("#officeCarousel .carousel-track");
+    const slides = document.querySelectorAll("#officeCarousel .carousel-slide");
+    const prevBtn = document.getElementById("prevSlide");
+    const nextBtn = document.getElementById("nextSlide");
+    const dotsContainer = document.getElementById("carouselDots");
+
+    if (!track || slides.length === 0) return;
+
+    let currentIndex = 0;
+
+    slides.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "carousel-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Ir a la foto ${idx + 1}`);
+        dot.addEventListener("click", () => goToSlide(idx));
+        dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll("#carouselDots .carousel-dot");
+
+    function goToSlide(index) {
+        currentIndex = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === currentIndex));
+    }
+
+    prevBtn?.addEventListener("click", () => goToSlide(currentIndex - 1));
+    nextBtn?.addEventListener("click", () => goToSlide(currentIndex + 1));
+})();
+
+/* Acordeones internos de las 5 etapas */
+function toggleTopic(button) {
+    const card = button.closest(".topic-card");
+    if (card) {
+        card.classList.toggle("open");
+    }
+}
+
+/* Botón Cerrar / Ver temas de cada panel */
+function toggleStagePanel(panelId) {
+    const panel = document.getElementById(panelId);
+    if (!panel) return;
+    panel.classList.toggle("collapsed");
+
+    const closeBtn = panel.querySelector(".stage-close-pill");
+    if (closeBtn) {
+        closeBtn.textContent = panel.classList.contains("collapsed") ? "Ver temas" : "Cerrar";
+    }
+}
+</script>
+
+</body>
+</html>
